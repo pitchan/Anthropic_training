@@ -1,0 +1,165 @@
+/* ----- Base polish ----- */
+:root {
+  --shadow-soft: 0 1px 2px rgba(0,0,0,.03), 0 6px 20px -8px rgba(0,0,0,.08);
+}
+
+body { font-feature-settings: "ss01", "cv11"; }
+
+/* ----- Card ----- */
+.card {
+  background: #fff;
+  border: 1px solid #e7e7e5;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ----- Buttons ----- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .65rem 1.1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform .05s ease, background .15s ease, color .15s ease, border-color .15s ease;
+  border: 1px solid transparent;
+  font-size: .9rem;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: #d96f2c; color: #fff; }
+.btn-primary:hover { background: #bf5621; }
+.btn-ghost { background: #fff; color: #27272a; border-color: #e7e7e5; }
+.btn-ghost:hover { background: #f6f6f5; }
+.btn-danger { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.btn-danger:hover { background: #fecaca; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ----- Choice options ----- */
+.choice {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid #e7e7e5;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .12s ease, background .12s ease;
+  text-align: left;
+  width: 100%;
+}
+.choice:hover { border-color: #cfcfcb; background: #fafafa; }
+.choice .letter {
+  flex-shrink: 0;
+  width: 2rem; height: 2rem;
+  border-radius: 8px;
+  background: #f6f6f5;
+  border: 1px solid #e7e7e5;
+  font-weight: 700;
+  display: grid; place-items: center;
+  font-size: .85rem;
+  color: #494944;
+}
+.choice.selected {
+  border-color: #d96f2c;
+  background: #fdf6f1;
+}
+.choice.selected .letter {
+  background: #d96f2c;
+  color: #fff;
+  border-color: #d96f2c;
+}
+.choice.correct {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+.choice.correct .letter {
+  background: #16a34a;
+  color: #fff;
+  border-color: #16a34a;
+}
+.choice.incorrect {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+.choice.incorrect .letter {
+  background: #dc2626;
+  color: #fff;
+  border-color: #dc2626;
+}
+.choice.locked { cursor: default; }
+
+/* ----- Question grid (navigator) ----- */
+.qgrid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: .35rem;
+}
+.qgrid button {
+  aspect-ratio: 1;
+  font-size: .75rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid #e7e7e5;
+  background: #fff;
+  color: #494944;
+  transition: all .1s ease;
+}
+.qgrid button:hover { border-color: #a9a9a3; }
+.qgrid button.answered { background: #fdf6f1; border-color: #ecae7d; color: #9c421d; }
+.qgrid button.flagged { background: #fef9c3; border-color: #facc15; color: #854d0e; }
+.qgrid button.current { outline: 2px solid #d96f2c; outline-offset: 1px; }
+.qgrid button.review-correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+.qgrid button.review-wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+/* ----- Progress bar ----- */
+.progress {
+  height: 6px;
+  background: #e7e7e5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress > div {
+  height: 100%;
+  background: #d96f2c;
+  transition: width .25s ease;
+}
+
+/* ----- Domain pill colors ----- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .7rem;
+  font-weight: 600;
+  padding: .25rem .55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pill-d1 { background: #fef3c7; color: #854d0e; }
+.pill-d2 { background: #dbeafe; color: #1e40af; }
+.pill-d3 { background: #f3e8ff; color: #6b21a8; }
+.pill-d4 { background: #dcfce7; color: #166534; }
+.pill-d5 { background: #fee2e2; color: #991b1b; }
+
+/* ----- Reveal animation ----- */
+.fade-in { animation: fadeIn .25s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ----- Code in question text ----- */
+.qtext code, .explanation code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .85em;
+  background: #f6f6f5;
+  border: 1px solid #e7e7e5;
+  padding: .05em .35em;
+  border-radius: 4px;
+}
+
+/* ----- Timer warn states ----- */
+.timer-warn { color: #b45309; }
+.timer-danger { color: #b91c1c; font-weight: 700; }

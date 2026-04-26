@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Certified Architect — Practice Exam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50:  '#fdf6f1',
+              100: '#fae9da',
+              200: '#f4d0b1',
+              300: '#ecae7d',
+              400: '#e38a4f',
+              500: '#d96f2c',
+              600: '#bf5621',
+              700: '#9c421d',
+              800: '#7d361d',
+              900: '#662e1c',
+            },
+            ink: {
+              50:  '#f6f6f5',
+              100: '#e7e7e5',
+              200: '#cfcfcb',
+              300: '#a9a9a3',
+              400: '#7d7d76',
+              500: '#5d5d57',
+              600: '#494944',
+              700: '#3a3a36',
+              800: '#27272a',
+              900: '#1a1a1c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-ink-50 text-ink-900 font-sans antialiased min-h-screen">
+
+  <!-- Top bar -->
+  <header class="border-b border-ink-200 bg-white/70 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-brand-500 grid place-items-center text-white font-bold">C</div>
+        <div>
+          <div class="font-semibold leading-tight">Claude Certified Architect</div>
+          <div class="text-xs text-ink-500 leading-tight">Foundations · Practice Exam</div>
+        </div>
+      </div>
+      <div id="topbar-status" class="text-sm text-ink-500"></div>
+    </div>
+  </header>
+
+  <main id="app" class="max-w-6xl mx-auto px-6 py-10"></main>
+
+  <footer class="max-w-6xl mx-auto px-6 py-10 text-xs text-ink-400">
+    Préparation non officielle. Sources : <em>Claude Certified Architect — Foundations Certification Exam Guide v0.1</em>.
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
